@@ -245,14 +245,14 @@
 @media(max-width:760px) { .platform-architecture { grid-template-columns:1fr; } .platform-architecture section:not(:last-child):after { content:'↓'; top:auto; bottom:-25px; right:50%; } }
 @media print { .platform-architecture h3,.platform-architecture p { color:#193a30; } }
 
-/* Architect edition: project headlines, explicit human ownership, compact outcomes. */
+/* Architect edition: project headlines, explicit manual ownership, compact outcomes. */
 .slide .project-headline { font-size:clamp(32px,3.5vw,52px); color:#f0f7f2; letter-spacing:-.035em; line-height:1.08; }
 .project-subtitle { color:var(--accent); font-size:19px; line-height:1.4; margin:17px 0 0; }
 .project-subtitle + .slide-lead { margin:12px 0 22px; }
 .process-row ol { grid-template-columns:repeat(var(--steps,3),minmax(0,1fr)); }
 .step-owner { display:block; font:9px/1.5 var(--mono); letter-spacing:.06em; margin-bottom:6px; color:#97c5b9; }
-.human-step .step-owner { color:#f1d1a4; }
-.process-row .human-step { border-left:2px solid #d5b786; padding-left:10px; }
+.manual-step .step-owner { color:#f1d1a4; }
+.process-row .manual-step { border-left:2px solid #d5b786; padding-left:10px; }
 .process-label .effort-time { font-size:13px; font-weight:600; color:#f0f7f2; }
 .outcome-strip { display:flex; gap:38px; flex-wrap:wrap; margin:0 0 22px; padding:14px 0; border-top:1px solid #3c5c4c; }
 .outcome-strip > div { display:flex; align-items:baseline; gap:10px; }
@@ -536,7 +536,7 @@ window.PORTFOLIO = {
       "short": "Knowledge management",
       "category": "In progress",
       "status": "Planned",
-      "summary": "Planned: consolidate fragmented work in one AI workspace, with guideline checks and human control.",
+      "summary": "Planned: consolidate fragmented work in one AI workspace, with guideline checks and manual control.",
       "tags": [
         "Solution architecture",
         "AI guideline checks",
@@ -690,7 +690,7 @@ function projectCards(){
 }
 function pageIntro(kicker,title,lead){return `<div class="page-intro"><p class="eyebrow">${kicker}</p><h1>${title}</h1><p>${lead}</p></div>`;}
 function landscape(){
- main.innerHTML = `${pageIntro('SOLUTION MAP','AI workflows, evaluation, and human control.','The portfolio connects model-driven analysis, agentic QA, and automated operations.')}<section class="landscape">${chapters.map(p=>`<div class="relationship"><a href="#project/${p.id}/1"><b>${esc(p.name)}</b><small>${esc(p.summary)}</small></a></div>`).join('')}</section>`;
+ main.innerHTML = `${pageIntro('SOLUTION MAP','AI workflows, evaluation, and manual control.','The portfolio connects model-driven analysis, agentic QA, and automated operations.')}<section class="landscape">${chapters.map(p=>`<div class="relationship"><a href="#project/${p.id}/1"><b>${esc(p.name)}</b><small>${esc(p.summary)}</small></a></div>`).join('')}</section>`;
 }
 function scope(){
  main.innerHTML = `${pageIntro('ABOUT THIS PORTFOLIO','Architecture, contribution, and impact.','A self-contained presentation of selected AI and automation projects. All navigation stays within this file.')}<div class="scope-grid"><section><p class="eyebrow">INCLUDED</p><h2>How the work is designed.</h2><ul><li>Project concepts and architecture diagrams</li><li>Workflow, agent, and skill responsibilities</li><li>Project impact and time-saving calculations</li></ul></section><section><p class="eyebrow">EXCLUDED</p><h2>The underlying data.</h2><ul><li>Raw data and customer conversations</li><li>Reports and detailed results generated from actual data</li><li>Credentials, logs, and execution records</li></ul></section></div><div class="scope-statement">${esc(D.scope)}</div>`;
@@ -719,7 +719,7 @@ function openWorkflow(id,opener){
  document.body.append(dialog);diagramReturnFocus=opener;dialog.addEventListener('close',()=>{dialog.remove();diagramReturnFocus?.focus();});dialog.addEventListener('click',e=>{const a=e.target.closest('[data-action]');if(a?.dataset.action==='close-diagram')dialog.close();if(a?.dataset.action==='diagram-zoom'){const big=dialog.classList.toggle('zoomed');a.textContent=big?'Fit diagram':'Zoom 150%';}});dialog.showModal();
 }
 function processComparison(c){
- const row=(label,steps,cls,time)=>`<section class="process-row ${cls}"><div class="process-label"><h3>${label}</h3>${time?`<p class="effort-time">${esc(time)}</p>`:''}${cls==='after'?`<p>${c.manualCount} human ${c.manualCount===1?'step':'steps'}${c.proposed?' · proposed':''}</p>`:''}</div><ol style="--steps:${steps.length}">${steps.map(step=>{const x=typeof step==='string'?{text:step,manual:cls==='before'}:step;return `<li class="${x.manual===true?'human-step':x.manual===false?'auto-step':''}"><span class="step-owner">${x.manual?'HUMAN':'AUTOMATED'}</span>${esc(x.text)}</li>`;}).join('')}</ol></section>`;
+ const row=(label,steps,cls,time)=>`<section class="process-row ${cls}"><div class="process-label"><h3>${label}</h3>${time?`<p class="effort-time">${esc(time)}</p>`:''}${cls==='after'?`<p>${c.manualCount} manual ${c.manualCount===1?'step':'steps'}${c.proposed?' · proposed':''}</p>`:''}</div><ol style="--steps:${steps.length}">${steps.map(step=>{const x=typeof step==='string'?{text:step,manual:cls==='before'}:step;return `<li class="${x.manual===true?'manual-step':x.manual===false?'auto-step':''}"><span class="step-owner">${x.manual?'MANUAL':'AUTOMATED'}</span>${esc(x.text)}</li>`;}).join('')}</ol></section>`;
  return `<div class="process-comparison" role="group" aria-label="Before and after process comparison">${row('AS-IS',c.before,'before',c.beforeTime)}${row(c.proposed?'TO-BE · PLANNED':'TO-BE',c.after,'after',c.afterTime)}</div>`;
 }
 function overviewBody(p,s){
